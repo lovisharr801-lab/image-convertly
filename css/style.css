@@ -730,6 +730,111 @@ body.has-promo{padding-bottom:50px;}
 }
 
 /* ============================================
+   Sidebar ad (right rail on tool pages)
+   Only shown when there's genuinely empty space
+   beside the centered 760px workbench column.
+   ============================================ */
+.side-ad{
+  display:none;
+  position:fixed;
+  top:96px;
+  right:28px;
+  width:236px;
+  z-index:200;
+}
+@media (min-width:1320px){
+  .side-ad{display:block;}
+}
+.side-ad-close{
+  position:absolute;
+  top:8px;right:8px;
+  width:22px;height:22px;
+  border:none;
+  border-radius:999px;
+  background:var(--surface);
+  color:var(--ink-faint);
+  font-size:12px;
+  line-height:1;
+  cursor:pointer;
+  z-index:2;
+  transition:background .15s ease, color .15s ease;
+}
+.side-ad-close:hover{background:var(--border);color:var(--ink);}
+.side-ad-link{
+  display:block;
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px 16px 18px;
+  text-decoration:none;
+  color:var(--ink);
+  box-shadow:0 8px 28px rgba(16,24,40,.08);
+  animation:side-ad-float 3.2s ease-in-out infinite;
+}
+@keyframes side-ad-float{
+  0%,100%{box-shadow:0 8px 28px rgba(16,24,40,.08);}
+  50%{box-shadow:0 12px 34px rgba(255,61,119,.22);}
+}
+.side-ad-label{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+  margin-bottom:10px;
+}
+.side-ad-label .dot{
+  width:6px;height:6px;
+  border-radius:999px;
+  background:#FF3D77;
+  animation:promo-blink 1.4s steps(1,end) infinite;
+}
+.side-ad-icon{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:42px;height:42px;
+  border-radius:10px;
+  background:linear-gradient(135deg,#FF7A18,#FF3D77);
+  font-size:20px;
+  margin-bottom:12px;
+}
+.side-ad-title{
+  display:block;
+  font-size:16px;
+  font-weight:700;
+  margin-bottom:6px;
+}
+.side-ad-desc{
+  display:block;
+  font-size:12.5px;
+  line-height:1.5;
+  color:var(--ink-soft);
+  margin-bottom:14px;
+}
+.side-ad-cta{
+  display:block;
+  text-align:center;
+  padding:9px 12px;
+  border-radius:8px;
+  background:linear-gradient(90deg,#FF7A18,#FF3D77);
+  color:#fff;
+  font-size:13.5px;
+  font-weight:700;
+  animation:side-ad-pulse 1.8s ease-in-out infinite;
+}
+@keyframes side-ad-pulse{
+  0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,61,119,.45);}
+  50%{transform:scale(1.035);box-shadow:0 0 0 6px rgba(255,61,119,0);}
+}
+@media (prefers-reduced-motion:reduce){
+  .side-ad-link, .side-ad-label .dot, .side-ad-cta{animation:none !important;}
+}
+
+/* ============================================
    Mobile
    ============================================ */
 @media (max-width:860px){

@@ -87,28 +87,36 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Bottom promo ticker — dismiss persists for the browser session
-  // (sessionStorage) so closing it on one page keeps it closed while
+  // Dismissible ad units — dismiss persists for the browser session
+  // (sessionStorage) so closing one on a page keeps it closed while
   // navigating the rest of the site, but it's back next visit.
-  const promo = document.getElementById("promo-ticker");
-  const promoClose = document.getElementById("promo-close");
-  if (promo) {
+  function wireDismissibleAd(elId, closeId, storageKey, bodyClass) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    const closeBtn = closeId ? document.getElementById(closeId) : null;
+
     let alreadyDismissed = false;
-    try { alreadyDismissed = sessionStorage.getItem("promoDismissed") === "1"; } catch (err) {}
+    try { alreadyDismissed = sessionStorage.getItem(storageKey) === "1"; } catch (err) {}
 
     if (alreadyDismissed) {
-      promo.style.display = "none";
-    } else {
-      document.body.classList.add("has-promo");
+      el.style.display = "none";
+    } else if (bodyClass) {
+      document.body.classList.add(bodyClass);
     }
-    if (promoClose) {
-      promoClose.addEventListener("click", (e) => {
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", (e) => {
         e.preventDefault();
         e.stopPropagation();
-        promo.style.display = "none";
-        document.body.classList.remove("has-promo");
-        try { sessionStorage.setItem("promoDismissed", "1"); } catch (err) {}
+        el.style.display = "none";
+        if (bodyClass) document.body.classList.remove(bodyClass);
+        try { sessionStorage.setItem(storageKey, "1"); } catch (err) {}
       });
     }
   }
+
+  // Bottom promo ticker
+  wireDismissibleAd("promo-ticker", "promo-close", "promoDismissed", "has-promo");
+  // Right-rail sidebar ad (tool pages)
+  wireDismissibleAd("side-ad", "side-ad-close", "sideAdDismissed", null);
 });
