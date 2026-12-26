@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://convertly.example.com/sitemap.xml
+Sitemap: https://lovisharr801-lab.github.io/image-convertly/sitemap.xml
